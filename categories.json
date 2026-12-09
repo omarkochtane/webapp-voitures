@@ -1,0 +1,658 @@
+{
+  "Marque": [
+    "AC",
+    "Acrea",
+    "Alfa Romeo",
+    "Audi",
+    "Autres",
+    "BMW",
+    "BYD",
+    "Baic",
+    "Cadillac",
+    "Chery",
+    "Chevrolet",
+    "Citroen",
+    "Dacia",
+    "Dodge",
+    "Dongfeng",
+    "Fiat",
+    "Ford",
+    "GMC",
+    "Geely",
+    "Haval",
+    "Honda",
+    "Hyundai",
+    "Isuzu",
+    "Iveco",
+    "Jaguar",
+    "Jeep",
+    "Kia",
+    "Land Rover",
+    "Lexus",
+    "MG",
+    "Mahindra",
+    "Mazda",
+    "Mercedes-Benz",
+    "Mitsubishi",
+    "Nissan",
+    "Opel",
+    "Peugeot",
+    "Porsche",
+    "Renault",
+    "Rover",
+    "Seat",
+    "Skoda",
+    "Smart",
+    "Ssangyong",
+    "Suzuki",
+    "Toyota",
+    "Volkswagen",
+    "Volvo",
+    "lancia",
+    "mini",
+    "wallyscar"
+  ],
+  "modele_group": [
+    "2008",
+    "206",
+    "207",
+    "208",
+    "3",
+    "3008",
+    "301",
+    "308",
+    "508",
+    "A3",
+    "A4",
+    "Astra",
+    "Autre",
+    "Autres",
+    "Aveo",
+    "Berlingo",
+    "C-HR",
+    "C3",
+    "C4",
+    "C5",
+    "Caddy",
+    "Celerio",
+    "Classe A",
+    "Classe C",
+    "Classe C Coupe",
+    "Classe E",
+    "Clio",
+    "Corsa",
+    "D-MAX",
+    "Doblo",
+    "ECOSPORT",
+    "Expert",
+    "Fabia",
+    "Fiesta",
+    "Focus",
+    "Golf",
+    "Golf 6",
+    "Golf 7",
+    "Golf 8",
+    "Grande Punto",
+    "H6",
+    "Hover",
+    "I 10",
+    "I 20",
+    "Ibiza",
+    "Jetta",
+    "Juke",
+    "Leon",
+    "Megane",
+    "Partner",
+    "Passat",
+    "Passat CC",
+    "Picanto",
+    "Polo",
+    "Punto",
+    "QQ",
+    "Qashqai",
+    "Rio",
+    "Sandero",
+    "Serie 1",
+    "Serie 3",
+    "Sportage",
+    "Swift",
+    "Symbol",
+    "Tiggo",
+    "Tiguan",
+    "Tivoli",
+    "ZS"
+  ],
+  "Carburant": [
+    "Diesel",
+    "Electrique",
+    "Essence",
+    "Hybride",
+    "Hybride Diesel",
+    "Hybride essence"
+  ],
+  "Boite": [
+    "Automatique",
+    "Manuelle"
+  ],
+  "Etat du véhicule": [
+    "Avec kilométrage",
+    "Non dédouanné",
+    "Nouveau",
+    "Pièces manquantes",
+    "RS"
+  ],
+  "Type de carrosserie": [
+    "4 x 4",
+    "Autres",
+    "Berline",
+    "Cabriolet",
+    "Compacte",
+    "Monospace",
+    "Pick up",
+    "Utilitaire"
+  ],
+  "ranges": {
+    "annee_min": 1990,
+    "annee_max": 2026,
+    "kilometrage_max": 421000,
+    "puissance_min": 2,
+    "puissance_max": 20,
+    "cylindree_min": 1.0,
+    "cylindree_max": 4.0
+  },
+  "marque_carrosserie": {
+    "AC": [
+      "Compacte"
+    ],
+    "Acrea": [
+      "Autres"
+    ],
+    "Alfa Romeo": [
+      "Compacte"
+    ],
+    "Audi": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Cabriolet",
+      "Compacte"
+    ],
+    "Autres": [
+      "4 x 4",
+      "Autres"
+    ],
+    "BMW": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "BYD": [
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Baic": [
+      "Monospace"
+    ],
+    "Cadillac": [
+      "4 x 4",
+      "Berline"
+    ],
+    "Chery": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Utilitaire"
+    ],
+    "Chevrolet": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Citroen": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Cabriolet",
+      "Compacte",
+      "Monospace",
+      "Utilitaire"
+    ],
+    "Dacia": [
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Utilitaire"
+    ],
+    "Dodge": [
+      "4 x 4"
+    ],
+    "Dongfeng": [
+      "Berline"
+    ],
+    "Fiat": [
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Utilitaire"
+    ],
+    "Ford": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Utilitaire"
+    ],
+    "GMC": [
+      "Utilitaire"
+    ],
+    "Geely": [
+      "4 x 4",
+      "Autres",
+      "Berline"
+    ],
+    "Haval": [
+      "4 x 4",
+      "Autres",
+      "Berline"
+    ],
+    "Honda": [
+      "4 x 4",
+      "Berline"
+    ],
+    "Hyundai": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Utilitaire"
+    ],
+    "Isuzu": [
+      "Autres",
+      "Compacte",
+      "Pick up"
+    ],
+    "Iveco": [
+      "Berline",
+      "Utilitaire"
+    ],
+    "Jaguar": [
+      "Berline"
+    ],
+    "Jeep": [
+      "4 x 4",
+      "Autres"
+    ],
+    "Kia": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Monospace"
+    ],
+    "Land Rover": [
+      "4 x 4"
+    ],
+    "Lexus": [
+      "Berline"
+    ],
+    "MG": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Mahindra": [
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Utilitaire"
+    ],
+    "Mazda": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Mercedes-Benz": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Utilitaire"
+    ],
+    "Mitsubishi": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Nissan": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Monospace",
+      "Utilitaire"
+    ],
+    "Opel": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Peugeot": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Cabriolet",
+      "Compacte",
+      "Monospace",
+      "Pick up",
+      "Utilitaire"
+    ],
+    "Porsche": [
+      "4 x 4"
+    ],
+    "Renault": [
+      "Autres",
+      "Berline",
+      "Cabriolet",
+      "Compacte",
+      "Monospace",
+      "Utilitaire"
+    ],
+    "Rover": [
+      "Autres",
+      "Berline"
+    ],
+    "Seat": [
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Monospace"
+    ],
+    "Skoda": [
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Smart": [
+      "Berline"
+    ],
+    "Ssangyong": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte",
+      "Monospace"
+    ],
+    "Suzuki": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Toyota": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "Volkswagen": [
+      "4 x 4",
+      "Autres",
+      "Berline",
+      "Cabriolet",
+      "Compacte",
+      "Monospace",
+      "Pick up",
+      "Utilitaire"
+    ],
+    "Volvo": [
+      "Autres",
+      "Berline"
+    ],
+    "lancia": [
+      "Autres",
+      "Berline",
+      "Compacte"
+    ],
+    "mini": [
+      "Autres",
+      "Compacte"
+    ],
+    "wallyscar": [
+      "Autres"
+    ]
+  },
+  "marque_modele": {
+    "AC": [
+      "Autre"
+    ],
+    "Acrea": [
+      "Autre"
+    ],
+    "Alfa Romeo": [
+      "Autre"
+    ],
+    "Audi": [
+      "A3",
+      "A4",
+      "Autre"
+    ],
+    "Autres": [
+      "Autres",
+      "Autre"
+    ],
+    "BMW": [
+      "Serie 1",
+      "Serie 3",
+      "Autre"
+    ],
+    "BYD": [
+      "Autre"
+    ],
+    "Baic": [
+      "Autre"
+    ],
+    "Cadillac": [
+      "Autre"
+    ],
+    "Chery": [
+      "A3",
+      "QQ",
+      "Tiggo",
+      "Autre"
+    ],
+    "Chevrolet": [
+      "Aveo",
+      "Autre"
+    ],
+    "Citroen": [
+      "Berlingo",
+      "C3",
+      "C4",
+      "C5",
+      "Autre"
+    ],
+    "Dacia": [
+      "Sandero",
+      "Autre"
+    ],
+    "Dodge": [
+      "Autre"
+    ],
+    "Dongfeng": [
+      "Autre"
+    ],
+    "Fiat": [
+      "Doblo",
+      "Grande Punto",
+      "Punto",
+      "Autre"
+    ],
+    "Ford": [
+      "ECOSPORT",
+      "Fiesta",
+      "Focus",
+      "Autre"
+    ],
+    "GMC": [
+      "Hover",
+      "Autre"
+    ],
+    "Geely": [
+      "Autre"
+    ],
+    "Haval": [
+      "Autres",
+      "H6",
+      "Autre"
+    ],
+    "Honda": [
+      "Autre"
+    ],
+    "Hyundai": [
+      "I 10",
+      "I 20",
+      "Autre"
+    ],
+    "Isuzu": [
+      "D-MAX",
+      "Autre"
+    ],
+    "Iveco": [
+      "Autre"
+    ],
+    "Jaguar": [
+      "Autre"
+    ],
+    "Jeep": [
+      "Autre"
+    ],
+    "Kia": [
+      "Picanto",
+      "Rio",
+      "Sportage",
+      "Autre"
+    ],
+    "Land Rover": [
+      "Autre"
+    ],
+    "Lexus": [
+      "Autre"
+    ],
+    "MG": [
+      "3",
+      "ZS",
+      "Autre"
+    ],
+    "Mahindra": [
+      "Hover",
+      "Autre"
+    ],
+    "Mazda": [
+      "3",
+      "Autre"
+    ],
+    "Mercedes-Benz": [
+      "Classe A",
+      "Classe C",
+      "Classe C Coupe",
+      "Classe E",
+      "Autre"
+    ],
+    "Mitsubishi": [
+      "Autre"
+    ],
+    "Nissan": [
+      "Juke",
+      "Qashqai",
+      "Autre"
+    ],
+    "Opel": [
+      "Astra",
+      "Corsa",
+      "Autre"
+    ],
+    "Peugeot": [
+      "2008",
+      "206",
+      "207",
+      "208",
+      "3008",
+      "301",
+      "308",
+      "508",
+      "Expert",
+      "Partner",
+      "Autre"
+    ],
+    "Porsche": [
+      "Autre"
+    ],
+    "Renault": [
+      "Clio",
+      "Megane",
+      "Symbol",
+      "Autre"
+    ],
+    "Rover": [
+      "Autre"
+    ],
+    "Seat": [
+      "Ibiza",
+      "Leon",
+      "Autre"
+    ],
+    "Skoda": [
+      "Fabia",
+      "Autre"
+    ],
+    "Smart": [
+      "Autre"
+    ],
+    "Ssangyong": [
+      "Tivoli",
+      "Autre"
+    ],
+    "Suzuki": [
+      "Celerio",
+      "Swift",
+      "Autre"
+    ],
+    "Toyota": [
+      "C-HR",
+      "Autre"
+    ],
+    "Volkswagen": [
+      "Caddy",
+      "Golf",
+      "Golf 6",
+      "Golf 7",
+      "Golf 8",
+      "Jetta",
+      "Passat",
+      "Passat CC",
+      "Polo",
+      "Tiguan",
+      "Autre"
+    ],
+    "Volvo": [
+      "Autre"
+    ],
+    "lancia": [
+      "Autre"
+    ],
+    "mini": [
+      "Autre"
+    ],
+    "wallyscar": [
+      "Autre"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tableau de bord du marché - Voitures d'occasion Tunisie</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>📊 Tableau de bord du marché</h1>
+      <p class="subtitle">Basé sur {{ stats.n_annonces }} annonces nettoyées (Tayara.tn)</p>
+      <nav class="nav-top">
+        <a href="/">Estimation</a>
+        <a href="/dashboard" class="active">Tableau de bord du marché</a>
+      </nav>
+    </header>
+
+    <main class="dashboard">
+      <div class="kpi-row">
+        <div class="kpi">
+          <span class="kpi-value">{{ stats.n_annonces }}</span>
+          <span class="kpi-label">Annonces analysées</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{{ stats.prix.median | int }} DT</span>
+          <span class="kpi-label">Prix médian</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{{ stats.prix.mean | int }} DT</span>
+          <span class="kpi-label">Prix moyen</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">9 491 DT</span>
+          <span class="kpi-label">Marge d'erreur du modèle (MAE)</span>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Top 10 marques les plus annoncées</h3>
+          <canvas id="chartMarques"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Répartition par carburant</h3>
+          <canvas id="chartCarburant"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Répartition par boîte de vitesse</h3>
+          <canvas id="chartBoite"></canvas>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Statistiques calculées lors de l'EDA sur le dataset nettoyé — modèle final : XGBoost tuné (R² ≈ 0,51).</p>
+    </footer>
+  </div>
+
+  <script>
+    const stats = {{ stats | tojson }};
+    const couleurAccent = "#38bdf8";
+    const couleurTexte = "#e2e8f0";
+    const couleurGrille = "rgba(226,232,240,0.1)";
+
+    Chart.defaults.color = couleurTexte;
+    Chart.defaults.borderColor = couleurGrille;
+
+    new Chart(document.getElementById("chartMarques"), {
+      type: "bar",
+      data: {
+        labels: stats.marques.map(m => m.nom),
+        datasets: [{ label: "Nombre d'annonces", data: stats.marques.map(m => m.count), backgroundColor: couleurAccent }]
+      },
+      options: { indexAxis: "y", plugins: { legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById("chartCarburant"), {
+      type: "doughnut",
+      data: {
+        labels: stats.carburant.map(c => c.nom),
+        datasets: [{ data: stats.carburant.map(c => c.count), backgroundColor: ["#38bdf8", "#fb923c", "#a78bfa", "#34d399"] }]
+      }
+    });
+
+    new Chart(document.getElementById("chartBoite"), {
+      type: "doughnut",
+      data: {
+        labels: stats.boite.map(b => b.nom),
+        datasets: [{ data: stats.boite.map(b => b.count), backgroundColor: ["#38bdf8", "#f472b6"] }]
+      }
+    });
+  </script>
+</body>
+</html>

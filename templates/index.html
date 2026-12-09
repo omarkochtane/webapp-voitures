@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Estimation prix voiture d'occasion - Tunisie</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>🚗 Estimation du prix d'une voiture d'occasion</h1>
+      <p class="subtitle">Projet ML — ISET Kélibia — Omar Kochtane</p>
+      <nav class="nav-top">
+        <a href="/" class="active">Estimation</a>
+        <a href="/dashboard">Tableau de bord du marché</a>
+      </nav>
+    </header>
+
+    <main>
+      <form id="form-estimation">
+        <div class="grid">
+          <div class="field">
+            <label for="marque">Marque</label>
+            <select id="marque" name="marque" required></select>
+          </div>
+          <div class="field">
+            <label for="modele">Modèle</label>
+            <select id="modele" name="modele" required></select>
+          </div>
+          <div class="field">
+            <label for="annee">Année</label>
+            <input type="number" id="annee" name="annee" required>
+          </div>
+          <div class="field">
+            <label for="kilometrage">Kilométrage (km)</label>
+            <input type="number" id="kilometrage" name="kilometrage" required>
+          </div>
+          <div class="field">
+            <label for="carburant">Carburant</label>
+            <select id="carburant" name="carburant" required></select>
+          </div>
+          <div class="field">
+            <label for="boite">Boîte</label>
+            <select id="boite" name="boite" required></select>
+          </div>
+          <div class="field">
+            <label for="puissance_fiscale">Puissance fiscale (CV)</label>
+            <input type="number" id="puissance_fiscale" name="puissance_fiscale" required>
+          </div>
+          <div class="field">
+            <label for="cylindree">Cylindrée (L)</label>
+            <input type="number" step="0.1" id="cylindree" name="cylindree" required>
+          </div>
+          <div class="field">
+            <label for="etat">État du véhicule</label>
+            <select id="etat" name="etat" required></select>
+          </div>
+          <div class="field">
+            <label for="carrosserie">Type de carrosserie</label>
+            <select id="carrosserie" name="carrosserie" required></select>
+          </div>
+          <div class="field field-bonus">
+            <label for="prix_annonce">Prix affiché dans l'annonce (DT) — optionnel</label>
+            <input type="number" id="prix_annonce" name="prix_annonce" placeholder="ex: 32000">
+            <small>Remplis ce champ si tu veux vérifier si une annonce existante est bien ou mal placée.</small>
+          </div>
+        </div>
+
+        <button type="submit">Estimer le prix</button>
+      </form>
+
+      <section id="resultat" class="resultat cachee">
+        <h2>Prix estimé</h2>
+        <p class="prix" id="prix-estime">-</p>
+        <p class="fourchette">Fourchette probable : <span id="fourchette"></span></p>
+
+        <div id="verification-box" class="verification cachee">
+          <h3>Vérification de l'annonce</h3>
+          <p id="verification-verdict"></p>
+          <p id="verification-ecart" class="ecart"></p>
+        </div>
+
+        <div id="influences-box" class="influences cachee">
+          <h3>Ce qui pèse le plus sur ce prix</h3>
+          <ul id="influences-liste"></ul>
+        </div>
+      </section>
+
+      <section id="erreur" class="erreur cachee"></section>
+    </main>
+
+    <footer>
+      <p>Données collectées sur Tayara.tn — modèle XGBoost (MAE ≈ 9 500 DT sur le jeu de test).</p>
+    </footer>
+  </div>
+
+  <script>
+    const categories = {{ categories | tojson }};
+
+    function remplirSelect(id, valeurs) {
+      const select = document.getElementById(id);
+      select.innerHTML = "";
+      valeurs.forEach((v) => {
+        const option = document.createElement("option");
+        option.value = v;
+        option.textContent = v;
+        select.appendChild(option);
+      });
+    }
+
+    remplirSelect("marque", categories["Marque"]);
+    remplirSelect("modele", categories["modele_group"]);
+    remplirSelect("carburant", categories["Carburant"]);
+    remplirSelect("boite", categories["Boite"]);
+    remplirSelect("etat", categories["Etat du véhicule"]);
+
+    // Filtre intelligent : la liste "Type de carrosserie" ne montre que ce qui
+    // existe réellement pour la marque choisie (ex: pas de "Pick up" pour BMW).
+    function carrosseriesPourMarque(marque) {
+      const liste = categories.marque_carrosserie && categories.marque_carrosserie[marque];
+      return (liste && liste.length) ? liste : categories["Type de carrosserie"];
+    }
+
+    function modelesPourMarque(marque) {
+      const liste = categories.marque_modele && categories.marque_modele[marque];
+      return (liste && liste.length) ? liste : categories["modele_group"];
+    }
+
+    // Remplit une liste en gardant le choix précédent s'il reste valable
+    function majListe(id, liste) {
+      const valeurAvant = document.getElementById(id).value;
+      remplirSelect(id, liste);
+      if (liste.includes(valeurAvant)) {
+        document.getElementById(id).value = valeurAvant;
+      }
+    }
+
+    function majSelonMarque() {
+      const marque = document.getElementById("marque").value;
+      majListe("modele", modelesPourMarque(marque));
+      majListe("carrosserie", carrosseriesPourMarque(marque));
+    }
+
+    document.getElementById("marque").addEventListener("change", majSelonMarque);
+    majSelonMarque(); // initialisation avec la première marque sélectionnée
+
+    document.getElementById("annee").min = categories.ranges.annee_min;
+    document.getElementById("annee").max = categories.ranges.annee_max;
+    document.getElementById("annee").value = categories.ranges.annee_max - 5;
+    document.getElementById("kilometrage").max = categories.ranges.kilometrage_max;
+    document.getElementById("kilometrage").value = 100000;
+    document.getElementById("puissance_fiscale").min = categories.ranges.puissance_min;
+    document.getElementById("puissance_fiscale").max = categories.ranges.puissance_max;
+    document.getElementById("puissance_fiscale").value = 6;
+    document.getElementById("cylindree").min = categories.ranges.cylindree_min;
+    document.getElementById("cylindree").max = categories.ranges.cylindree_max;
+    document.getElementById("cylindree").value = 1.4;
+
+    const form = document.getElementById("form-estimation");
+    const resultatBox = document.getElementById("resultat");
+    const erreurBox = document.getElementById("erreur");
+    const verificationBox = document.getElementById("verification-box");
+    const influencesBox = document.getElementById("influences-box");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      resultatBox.classList.add("cachee");
+      erreurBox.classList.add("cachee");
+      verificationBox.classList.add("cachee");
+      influencesBox.classList.add("cachee");
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+
+        if (!json.ok) {
+          erreurBox.textContent = "Erreur : " + json.erreur;
+          erreurBox.classList.remove("cachee");
+          return;
+        }
+
+        document.getElementById("prix-estime").textContent = json.prix_estime.toLocaleString("fr-FR") + " DT";
+        document.getElementById("fourchette").textContent =
+          json.fourchette_basse.toLocaleString("fr-FR") + " DT — " + json.fourchette_haute.toLocaleString("fr-FR") + " DT";
+        resultatBox.classList.remove("cachee");
+
+        if (json.verification) {
+          const v = json.verification;
+          const verdictLabels = { bas: "💚 Prix BAS", correct: "✅ Prix CORRECT", eleve: "🔺 Prix ÉLEVÉ" };
+          document.getElementById("verification-verdict").innerHTML =
+            "<strong>" + verdictLabels[v.verdict] + "</strong> — " + v.message;
+          document.getElementById("verification-ecart").textContent =
+            "Écart vs estimation : " + (v.ecart >= 0 ? "+" : "") + v.ecart.toLocaleString("fr-FR") + " DT (" +
+            (v.ecart_pct >= 0 ? "+" : "") + v.ecart_pct + " %)";
+          verificationBox.classList.remove("cachee");
+          verificationBox.classList.remove("bas", "correct", "eleve");
+          verificationBox.classList.add(v.verdict);
+        }
+
+        if (json.influences && json.influences.length) {
+          const liste = document.getElementById("influences-liste");
+          liste.innerHTML = "";
+          json.influences.forEach((inf) => {
+            const li = document.createElement("li");
+            li.textContent = inf.feature;
+            liste.appendChild(li);
+          });
+          influencesBox.classList.remove("cachee");
+        }
+      } catch (err) {
+        erreurBox.textContent = "Erreur réseau : " + err;
+        erreurBox.classList.remove("cachee");
+      }
+    });
+  </script>
+</body>
+</html>
